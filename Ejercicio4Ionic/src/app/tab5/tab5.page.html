@@ -1,0 +1,31 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Buscar Ciudad</ion-title>
+  </ion-toolbar>
+</ion-header>
+<ion-content class="ion-padding">
+  <ion-item>
+    <ion-input placeholder="Escribe una ciudad..." [(ngModel)]="cityName"></ion-input>
+    <ion-button (click)="searchCity()" [disabled]="loading">Buscar</ion-button>
+  </ion-item>
+  <ion-spinner *ngIf="loading" name="crescent" class="ion-margin"></ion-spinner>
+  <ion-card *ngIf="cityData">
+    <ion-card-header>
+      <ion-card-title>{{ cityData.name }}</ion-card-title>
+      <ion-card-subtitle>{{ cityData.display_name }}</ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content>
+      <p><strong>latitud</strong> {{ cityData.lat }}</p>
+      <p><strong>longitud</strong> {{ cityData.lon }}</p>
+      <p><strong>tipo:</strong> {{ cityData.type }}</p>
+      <div *ngIf="weatherData" class="ion-margin-top">
+        <h3>clima</h3>
+        <p><strong>Temperatura:</strong> {{ weatherData.temperature }} °C</p>
+        <p><strong>velocidad del viento</strong> {{ weatherData.windspeed }} km/h</p>
+        <p><strong>direccion</strong> {{ weatherData.winddirection }}</p>
+        <p><strong>hora</strong> {{ weatherData.time }}</p>
+      </div>
+    </ion-card-content>
+  </ion-card>
+  <ion-text color="danger" *ngIf="error">{{ error }}</ion-text>
+</ion-content>

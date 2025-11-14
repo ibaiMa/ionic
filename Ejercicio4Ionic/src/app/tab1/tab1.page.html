@@ -1,0 +1,21 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Galería</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-list *ngIf="photos.length > 0; else noPhotos">
+    <ion-item *ngFor="let photo of photos">
+      <ion-thumbnail slot="start">
+        <img [src]="photo.webviewPath" />
+      </ion-thumbnail>
+      <ion-label>
+        <p>{{ photo.filepath }}</p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+  <ng-template #noPhotos>
+  </ng-template>
+</ion-content>

@@ -1,0 +1,15 @@
+.camera-button {
+  --background: #3880ff;       
+  --color: #fff;              
+  --border-radius: 50px;       
+  --padding-start: 20px;       
+  --padding-end: 20px;          
+  font-size: 18px;
+  ion-icon {
+    margin-right: 10px;        
+  }
+}
+
+.camera-button:active {
+  --background: #3171e0;       
+}

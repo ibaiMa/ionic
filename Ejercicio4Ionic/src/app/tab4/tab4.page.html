@@ -1,0 +1,22 @@
+<ion-content class="ion-padding">
+
+  <!-- Botón para tomar y subir foto -->
+  <ion-button expand="block" (click)="tomarYSubirFoto()">
+    Tomar foto y subir
+  </ion-button>
+  <ion-list>
+    <ion-item *ngFor="let f of fotos">
+      <ion-thumbnail slot="start">
+        <img [src]="f.photo_base64" alt="{{ f.photo_name }}">
+      </ion-thumbnail>
+      <ion-label>
+        <h2>{{ f.photo_name }}</h2>
+        <p>ID: {{ f.id }} | Geo: {{ f.photo_geo }}</p>
+      </ion-label>
+      <ion-button color="danger" fill="clear" (click)="borrarFoto(f.id)">
+        Borrar
+      </ion-button>
+    </ion-item>
+  </ion-list>
+
+</ion-content>
